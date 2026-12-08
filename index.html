@@ -3,185 +3,183 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cut & Fill Calculator Pro - Teknik Sipil</title>
+  <title>Kalkulator Cut & Fill Pro — Teknik Sipil</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="app-header">
-    <div class="container header-flex">
-      <div>
-        <h1>Cut &amp; Fill Calculator <span class="badge">PRO</span></h1>
-        <p class="subtitle">Perhitungan Volume Galian &amp; Timbunan Metode Grid (Borrow Pit)</p>
-      </div>
-      <div class="header-actions no-print">
-        <button type="button" class="btn btn-outline" onclick="isiContohData()">Isi Contoh Data</button>
-        <button type="button" class="btn btn-danger-outline" onclick="resetSemuaData()">Reset</button>
-      </div>
+    <div class="container">
+      <h1>Kalkulator Cut &amp; Fill Pro</h1>
+      <p>Perhitungan Volume Galian &amp; Timbunan Metode Grid (Borrow Pit)</p>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. DATA PROYEK -->
+    <!-- 1. Data Proyek -->
     <section class="card">
-      <h2 class="card-title">1. Informasi Proyek</h2>
-      <div class="grid-3">
+      <h2>1. Data Proyek</h2>
+      <div class="form-grid">
         <div class="form-group">
-          <label for="namaProyek">Nama Proyek / Pekerjaan</label>
-          <input type="text" id="namaProyek" placeholder="Contoh: Pematangan Lahan Kavling A" />
+          <label for="projectName">Nama Proyek</label>
+          <input type="text" id="projectName" placeholder="Contoh: Pematangan Lahan Kavling A" />
         </div>
         <div class="form-group">
-          <label for="lokasiProyek">Lokasi</label>
-          <input type="text" id="lokasiProyek" placeholder="Contoh: Purwokerto, Banyumas" />
+          <label for="projectLocation">Lokasi</label>
+          <input type="text" id="projectLocation" placeholder="Contoh: Purwokerto, Banyumas" />
         </div>
         <div class="form-group">
-          <label for="tanggalProyek">Tanggal Pengukuran</label>
-          <input type="date" id="tanggalProyek" />
+          <label for="projectDate">Tanggal Pengukuran</label>
+          <input type="date" id="projectDate" />
+        </div>
+        <div class="form-group">
+          <label for="surveyorName">Surveyor / Engineer</label>
+          <input type="text" id="surveyorName" placeholder="Nama penanggung jawab" />
         </div>
       </div>
     </section>
 
-    <!-- 2. PARAMETER GRID & FAKTOR TANAH -->
+    <!-- 2. Parameter Grid & Elevasi Rencana -->
     <section class="card">
-      <h2 class="card-title">2. Dimensi Grid, Elevasi Rencana &amp; Faktor Tanah</h2>
-      <div class="grid-4">
+      <h2>2. Parameter Grid &amp; Elevasi Rencana</h2>
+      <div class="form-grid">
         <div class="form-group">
-          <label for="jumlahKolom">Jumlah Petak X (Kolom)</label>
-          <input type="number" id="jumlahKolom" value="2" min="1" max="15" />
-          <small>Jumlah kotak ke samping</small>
+          <label for="gridRows">Jumlah Kotak ke Bawah (Baris)</label>
+          <input type="number" id="gridRows" value="3" min="1" max="20" />
         </div>
         <div class="form-group">
-          <label for="jumlahBaris">Jumlah Petak Y (Baris)</label>
-          <input type="number" id="jumlahBaris" value="2" min="1" max="15" />
-          <small>Jumlah kotak ke bawah</small>
+          <label for="gridCols">Jumlah Kotak ke Samping (Kolom)</label>
+          <input type="number" id="gridCols" value="3" min="1" max="20" />
         </div>
         <div class="form-group">
-          <label for="panjangGrid">Jarak Grid X / Panjang (m)</label>
-          <input type="number" id="panjangGrid" value="10" step="0.1" min="0.1" />
+          <label for="cellWidth">Lebar Grid &Delta;X (meter)</label>
+          <input type="number" id="cellWidth" value="5" step="0.1" min="0.1" />
         </div>
         <div class="form-group">
-          <label for="lebarGrid">Jarak Grid Y / Lebar (m)</label>
-          <input type="number" id="lebarGrid" value="10" step="0.1" min="0.1" />
-        </div>
-      </div>
-
-      <div class="grid-4 mt-1">
-        <div class="form-group">
-          <label for="elevasiRencana">Elevasi Rencana / Desain (m)</label>
-          <input type="number" id="elevasiRencana" value="100.00" step="0.01" />
-          <small>Peil rencana lantai/lahan</small>
+          <label for="cellLength">Panjang Grid &Delta;Y (meter)</label>
+          <input type="number" id="cellLength" value="5" step="0.1" min="0.1" />
         </div>
         <div class="form-group">
-          <label for="faktorKembang">Faktor Kembang Galian (Swell)</label>
-          <input type="number" id="faktorKembang" value="1.25" step="0.05" min="1" />
-          <small>Tanah lepas (umum: 1.20 - 1.30)</small>
+          <label for="planMode">Mode Elevasi Rencana</label>
+          <select id="planMode">
+            <option value="flat">Datar (Flat Elevation)</option>
+            <option value="sloped">Miring (Dengan Kemiringan %)</option>
+          </select>
         </div>
         <div class="form-group">
-          <label for="faktorSusut">Faktor Padat Timbunan</label>
-          <input type="number" id="faktorSusut" value="1.20" step="0.05" min="1" />
-          <small>Kebutuhan urug (umum: 1.15 - 1.25)</small>
-        </div>
-        <div class="form-group">
-          <label for="kapasitasTruk">Kapasitas Dump Truck (m³)</label>
-          <input type="number" id="kapasitasTruk" value="6" step="0.5" min="1" />
-          <small>Index bak truk (misal 6 m³ atau 20 m³)</small>
+          <label for="baseElevation">Elevasi Rencana Titik Awal A1 (m)</label>
+          <input type="number" id="baseElevation" value="10.00" step="0.01" />
         </div>
       </div>
 
-      <div class="mt-1 no-print">
-        <button type="button" class="btn btn-secondary" onclick="buatTabelGrid()">Perbarui Tabel Titik Grid</button>
+      <div id="slopeInputs" class="form-grid hidden" style="margin-top: 12px;">
+        <div class="form-group">
+          <label for="slopeX">Kemiringan Arah X / Kanan (%)</label>
+          <input type="number" id="slopeX" value="0.5" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label for="slopeY">Kemiringan Arah Y / Bawah (%)</label>
+          <input type="number" id="slopeY" value="0.0" step="0.1" />
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="generateGridBtn" class="btn btn-secondary">Buat / Perbarui Tabel Titik</button>
+        <button type="button" id="fillSampleBtn" class="btn btn-outline">Isi Data Contoh</button>
       </div>
     </section>
 
-    <!-- 3. INPUT ELEVASI TANAH ASLI (EXISTING) -->
+    <!-- 3. Faktor Tanah & Angkutan -->
     <section class="card">
-      <div class="card-header-flex">
-        <h2 class="card-title">3. Elevasi Tanah Asli / Existing (m)</h2>
-        <span class="hint-text">Masukkan elevasi ukur pada setiap titik pertemuan grid</span>
+      <h2>3. Faktor Tanah &amp; Armada Dump Truck</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="swellFactor">Faktor Kembang Galian (Swell)</label>
+          <input type="number" id="swellFactor" value="1.25" step="0.05" min="1" />
+        </div>
+        <div class="form-group">
+          <label for="shrinkFactor">Faktor Padat Timbunan (Shrinkage)</label>
+          <input type="number" id="shrinkFactor" value="1.20" step="0.05" min="1" />
+        </div>
+        <div class="form-group">
+          <label for="truckCapacity">Kapasitas Dump Truck (m&sup3;)</label>
+          <input type="number" id="truckCapacity" value="6" step="0.5" min="1" />
+        </div>
       </div>
+    </section>
+
+    <!-- 4. Input Elevasi Tanah Asli -->
+    <section class="card">
+      <h2>4. Input Elevasi Tanah Asli / Existing (meter)</h2>
+      <p class="hint">Masukkan elevasi hasil ukur waterpass/total station pada setiap titik sudut grid.</p>
+      <div id="elevationGridContainer" class="table-responsive"></div>
+      <div class="button-row">
+        <button type="button" id="calculateBtn" class="btn btn-primary">Hitung Cut &amp; Fill</button>
+        <button type="button" id="resetBtn" class="btn btn-danger">Reset Semua</button>
+      </div>
+    </section>
+
+    <!-- 5. Hasil Perhitungan & Visualisasi -->
+    <section id="resultsSection" class="card hidden">
+      <div class="results-header">
+        <h2>5. Rekapitulasi Volume &amp; Peta Kerja</h2>
+        <div class="export-buttons">
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary">Unduh Excel (CSV)</button>
+          <button type="button" id="printBtn" class="btn btn-outline">Cetak / PDF</button>
+        </div>
+      </div>
+
+      <div class="summary-cards">
+        <div class="stat-box cut">
+          <span class="stat-label">Galian Asli (Cut Bank)</span>
+          <strong id="resCutBank">0.00 m&sup3;</strong>
+          <small id="resCutLoose">Lepas (Loose): 0.00 m&sup3;</small>
+        </div>
+        <div class="stat-box truck">
+          <span class="stat-label">Estimasi Buangan Galian</span>
+          <strong id="resTruckTrips">0 Rit</strong>
+          <small>Berdasarkan kapasitas dump truck</small>
+        </div>
+        <div class="stat-box fill">
+          <span class="stat-label">Timbunan Padat (Fill)</span>
+          <strong id="resFillCompacted">0.00 m&sup3;</strong>
+          <small id="resFillLoose">Kebutuhan Tanah Urug: 0.00 m&sup3;</small>
+        </div>
+        <div class="stat-box net">
+          <span class="stat-label">Neraca Tanah (Net Balance)</span>
+          <strong id="resNetBalance">0.00 m&sup3;</strong>
+          <small id="resNetStatus">Seimbang</small>
+        </div>
+      </div>
+
+      <!-- Peta Heatmap -->
+      <div class="heatmap-wrapper">
+        <h3>Peta Sebaran Galian (Merah) &amp; Timbunan (Biru)</h3>
+        <div id="heatmapContainer" class="heatmap-grid"></div>
+      </div>
+
+      <!-- Tabel Rincian Per Kotak Grid -->
+      <h3>Rincian Perhitungan Per Kotak Grid</h3>
       <div class="table-responsive">
-        <table id="tabelElevasi" class="grid-input-table"></table>
-      </div>
-      <div class="action-bar no-print">
-        <button type="button" class="btn btn-primary btn-lg" onclick="hitungCutAndFill()">
-          Hitung Volume Cut &amp; Fill
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. HASIL PERHITUNGAN & VISUALISASI -->
-    <section id="hasilSection" class="results-wrapper hidden">
-      <div class="card">
-        <div class="card-header-flex">
-          <h2 class="card-title">4. Ringkasan Hasil Perhitungan</h2>
-          <div class="export-buttons no-print">
-            <button type="button" class="btn btn-success" onclick="exportKeCSV()">Unduh Excel (CSV)</button>
-            <button type="button" class="btn btn-dark" onclick="window.print()">Cetak / Simpan PDF</button>
-          </div>
-        </div>
-
-        <div class="summary-cards">
-          <div class="stat-box stat-cut">
-            <span class="stat-label">Total Galian (Cut - Bank)</span>
-            <strong class="stat-value" id="resCutBank">0.00 m³</strong>
-            <small id="resCutLoose">Lepas (Swell): 0.00 m³ | ~0 Rit</small>
-          </div>
-          <div class="stat-box stat-fill">
-            <span class="stat-label">Total Timbunan (Fill - Padat)</span>
-            <strong class="stat-value" id="resFillNet">0.00 m³</strong>
-            <small id="resFillMaterial">Kebutuhan Urug: 0.00 m³ | ~0 Rit</small>
-          </div>
-          <div class="stat-box stat-net">
-            <span class="stat-label">Selisih Bersih (Net Balance)</span>
-            <strong class="stat-value" id="resNetVolume">0.00 m³</strong>
-            <small id="resNetStatus">Seimbang</small>
-          </div>
-          <div class="stat-box stat-area">
-            <span class="stat-label">Total Luas Area</span>
-            <strong class="stat-value" id="resTotalLuas">0.00 m²</strong>
-            <small id="resJumlahPetak">0 Petak Grid</small>
-          </div>
-        </div>
-      </div>
-
-      <!-- PETA VISUAL HEATMAP -->
-      <div class="card">
-        <div class="card-header-flex">
-          <h2 class="card-title">5. Peta Distribusi Galian &amp; Timbunan (Heatmap)</h2>
-          <div class="legend">
-            <span class="legend-item"><i class="dot cut"></i> Galian (Cut)</span>
-            <span class="legend-item"><i class="dot fill"></i> Timbunan (Fill)</span>
-            <span class="legend-item"><i class="dot neutral"></i> Nol / Rata</span>
-          </div>
-        </div>
-        <div id="visualGridContainer" class="heatmap-wrapper"></div>
-      </div>
-
-      <!-- RINCIAN PER PETAK -->
-      <div class="card">
-        <h2 class="card-title">6. Rincian Volume Per Petak Grid</h2>
-        <div class="table-responsive">
-          <table class="detail-table">
-            <thead>
-              <tr>
-                <th>Kode Petak</th>
-                <th>Luas (m²)</th>
-                <th>Elevasi Asli Rata² (m)</th>
-                <th>Elevasi Rencana (m)</th>
-                <th>Tinggi Rata² Δh (m)</th>
-                <th>Volume Cut (m³)</th>
-                <th>Volume Fill (m³)</th>
-                <th>Keterangan</th>
-              </tr>
-            </thead>
-            <tbody id="tabelRincianBody"></tbody>
-          </table>
-        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kotak Grid</th>
+              <th>Rata-rata Existing (m)</th>
+              <th>Rata-rata Rencana (m)</th>
+              <th>Selisih &Delta;h (m)</th>
+              <th>Volume Cut (m&sup3;)</th>
+              <th>Volume Fill (m&sup3;)</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="cellDetailsBody"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
-  <footer class="app-footer no-print">
-    <p>Kalkulator Cut &amp; Fill Teknik Sipil &bull; Metode Grid Borrow Pit</p>
+  <footer class="app-footer">
+    <p>&copy; 2026 Kalkulator Cut &amp; Fill Pro &mdash; Alat Bantu Teknik Sipil</p>
   </footer>
 
   <script src="script.js"></script>
